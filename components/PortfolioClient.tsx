@@ -59,7 +59,7 @@ function ChevronIcon({ open }: { open: boolean }) {
   );
 }
 
-function KotlinPipelineVisual() {
+function PerpusWebVisual() {
   return (
     <div
       className="w-full rounded-2xl bg-[#161617] p-5 sm:p-6 overflow-hidden"
@@ -72,22 +72,101 @@ function KotlinPipelineVisual() {
         className="w-full h-auto"
         fill="none"
       >
-        <rect x="8" y="42" width="88" height="72" rx="14" fill="#1d1d1f" stroke="#424245" strokeWidth="1.2" />
-        <text x="52" y="72" textAnchor="middle" fill="#f5f5f7" fontSize="11" fontWeight="600">CSV &amp; API</text>
-        <text x="52" y="90" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Raw Payloads</text>
+        <rect x="8" y="24" width="112" height="108" rx="14" fill="#1d1d1f" stroke="#424245" strokeWidth="1.2" />
+        <text x="64" y="54" textAnchor="middle" fill="#2997ff" fontSize="9.5" fontWeight="700">VERCEL WEB</text>
+        <text x="64" y="76" textAnchor="middle" fill="#f5f5f7" fontSize="11.5" fontWeight="700">Admin &amp; User</text>
+        <text x="64" y="96" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Login · Passkey</text>
+        <text x="64" y="112" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Loans · Returns</text>
 
-        <path d="M96 78H126" stroke="#2997ff" strokeWidth="1.6" strokeDasharray="3 3" />
-        <path d="M122 73L128 78L122 83" stroke="#2997ff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M120 78H150" stroke="#2997ff" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M146 73L152 78L146 83" stroke="#2997ff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 
-        <rect x="130" y="26" width="156" height="104" rx="16" fill="#0d1b2a" stroke="#2997ff" strokeWidth="1.4" />
-        <text x="208" y="60" textAnchor="middle" fill="#2997ff" fontSize="10" fontWeight="600">DEFENSIVE KOTLIN</text>
-        <text x="208" y="81" textAnchor="middle" fill="#f5f5f7" fontSize="12" fontWeight="700">Parse · Filter · Rank</text>
-        <text x="208" y="102" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Null Safety · SOLID · PnL</text>
+        <rect x="154" y="34" width="112" height="88" rx="14" fill="#0d1b2a" stroke="#2997ff" strokeWidth="1.4" />
+        <text x="210" y="64" textAnchor="middle" fill="#2997ff" fontSize="9.5" fontWeight="700">EXPRESS API</text>
+        <text x="210" y="84" textAnchor="middle" fill="#f5f5f7" fontSize="11.5" fontWeight="700">/api/books</text>
+        <text x="210" y="102" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Node.js · mysql2</text>
 
-        <path d="M286 78H316" stroke="#2997ff" strokeWidth="1.6" strokeDasharray="3 3" />
-        <path d="M312 73L318 78L312 83" stroke="#2997ff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M266 78H296" stroke="#2997ff" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M292 73L298 78L292 83" stroke="#2997ff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
 
-        <rect x="320" y="42" width="92" height="72" rx="14" fill="#1d1d1f" stroke="#424245" strokeWidth="1.2" />
+        <rect x="300" y="24" width="112" height="108" rx="14" fill="#1d1d1f" stroke="#424245" strokeWidth="1.2" />
+        <text x="356" y="54" textAnchor="middle" fill="#2997ff" fontSize="9.5" fontWeight="700">TIDB CLOUD</text>
+        <text x="356" y="76" textAnchor="middle" fill="#f5f5f7" fontSize="11.5" fontWeight="700">32 Books</text>
+        <text x="356" y="96" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">MySQL Schema</text>
+        <text x="356" y="112" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">TLS Serverless</text>
+      </svg>
+    </div>
+  );
+}
+
+function PhishingMlVisual() {
+  return (
+    <div
+      className="w-full rounded-2xl bg-[#f5f5f7] p-5 sm:p-6 overflow-hidden"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 420 156"
+        width="420"
+        height="156"
+        className="w-full h-auto"
+        fill="none"
+      >
+        <rect x="8" y="38" width="96" height="80" rx="14" fill="#ffffff" stroke="#d2d2d7" strokeWidth="1.2" />
+        <text x="56" y="68" textAnchor="middle" fill="#1d1d1f" fontSize="11" fontWeight="700">Input URL</text>
+        <text x="56" y="88" textAnchor="middle" fill="#515154" fontSize="9.5">HTTPS · Domain</text>
+        <text x="56" y="102" textAnchor="middle" fill="#515154" fontSize="9.5">Path &amp; TLD</text>
+
+        <path d="M104 78H132" stroke="#0066cc" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M128 73L134 78L128 83" stroke="#0066cc" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+
+        <rect x="136" y="24" width="148" height="108" rx="16" fill="#ffffff" stroke="#0066cc" strokeWidth="1.5" />
+        <text x="210" y="54" textAnchor="middle" fill="#0066cc" fontSize="9.5" fontWeight="700">PYTHON ML ENGINE</text>
+        <text x="210" y="76" textAnchor="middle" fill="#1d1d1f" fontSize="12" fontWeight="700">8 URL Features</text>
+        <text x="210" y="96" textAnchor="middle" fill="#515154" fontSize="9.5">Length · Dots · Digits</text>
+        <text x="210" y="112" textAnchor="middle" fill="#515154" fontSize="9.5">IP Check · Risk Score</text>
+
+        <path d="M284 78H312" stroke="#0066cc" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M308 73L314 78L308 83" stroke="#0066cc" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+
+        <rect x="316" y="38" width="96" height="80" rx="14" fill="#1d1d1f" />
+        <text x="364" y="68" textAnchor="middle" fill="#f5f5f7" fontSize="11" fontWeight="700">Threat Result</text>
+        <text x="364" y="88" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">Safe / Phishing</text>
+        <text x="364" y="102" textAnchor="middle" fill="#2997ff" fontSize="9.5">/api/predict</text>
+      </svg>
+    </div>
+  );
+}
+
+function KotlinPipelineVisual() {
+  return (
+    <div
+      className="w-full rounded-2xl bg-[#f5f5f7] p-5 sm:p-6 overflow-hidden"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 420 156"
+        width="420"
+        height="156"
+        className="w-full h-auto"
+        fill="none"
+      >
+        <rect x="8" y="42" width="88" height="72" rx="14" fill="#ffffff" stroke="#d2d2d7" strokeWidth="1.2" />
+        <text x="52" y="72" textAnchor="middle" fill="#1d1d1f" fontSize="11" fontWeight="600">CSV &amp; API</text>
+        <text x="52" y="90" textAnchor="middle" fill="#515154" fontSize="9.5">Raw Payloads</text>
+
+        <path d="M96 78H126" stroke="#0066cc" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M122 73L128 78L122 83" stroke="#0066cc" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+
+        <rect x="130" y="26" width="156" height="104" rx="16" fill="#ffffff" stroke="#0066cc" strokeWidth="1.5" />
+        <text x="208" y="60" textAnchor="middle" fill="#0066cc" fontSize="10" fontWeight="700">DEFENSIVE KOTLIN</text>
+        <text x="208" y="81" textAnchor="middle" fill="#1d1d1f" fontSize="12" fontWeight="700">Parse · Filter · Rank</text>
+        <text x="208" y="102" textAnchor="middle" fill="#515154" fontSize="9.5">Null Safety · SOLID · PnL</text>
+
+        <path d="M286 78H316" stroke="#0066cc" strokeWidth="1.6" strokeDasharray="3 3" />
+        <path d="M312 73L318 78L312 83" stroke="#0066cc" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+
+        <rect x="320" y="42" width="92" height="72" rx="14" fill="#1d1d1f" />
         <text x="366" y="72" textAnchor="middle" fill="#f5f5f7" fontSize="11" fontWeight="700">14 Modules</text>
         <text x="366" y="90" textAnchor="middle" fill="#a1a1a6" fontSize="9.5">IF433 Verified</text>
       </svg>
@@ -134,10 +213,10 @@ function ArchitectureDiagramVisual() {
 function LibraryMobileVisual() {
   return (
     <div
-      className="w-full rounded-2xl bg-[#f5f5f7] p-5 sm:p-6 flex justify-center"
+      className="w-full rounded-2xl bg-[#161617] p-5 sm:p-6 flex justify-center"
       aria-hidden="true"
     >
-      <div className="w-[216px] rounded-[28px] bg-[#1d1d1f] p-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.14)]">
+      <div className="w-[216px] rounded-[28px] bg-[#2c2c2e] p-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
         <div className="rounded-[20px] bg-[#ffffff] px-3.5 py-3 text-[#1d1d1f]">
           <div className="w-12 h-1.5 rounded-full bg-[#1d1d1f] mx-auto mb-3" />
           <div className="flex items-center justify-between text-[10px] font-bold tracking-wide">
@@ -245,8 +324,8 @@ export default function PortfolioClient({
   };
 
   const featuredProject = projects[0];
-  const gridProjects = projects.slice(1, 3);
-  const courseworkProject = projects[3];
+  const gridProjects = projects.slice(1, 5);
+  const courseworkProject = projects[5];
 
   const visibleExperience =
     experienceFilter === "All"
@@ -607,7 +686,7 @@ export default function PortfolioClient({
                 Selected Work.
               </h2>
               <p className="text-base sm:text-lg text-[#515154]">
-                Android apps, fault-tolerant Kotlin pipelines, mobile interfaces, and competition architecture.
+                Live full-stack web apps, Android systems, Kotlin pipelines, and competition architecture.
               </p>
             </div>
 
@@ -749,7 +828,20 @@ export default function PortfolioClient({
                           </p>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-center gap-5 pt-1">
+                        <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
+                            >
+                              <span>Live Demo</span>
+                              <ExternalArrowIcon />
+                              <span className="sr-only"> (opens in new tab)</span>
+                            </a>
+                          )}
+
                           {project.repoUrl ? (
                             <a
                               href={project.repoUrl}
@@ -790,6 +882,12 @@ export default function PortfolioClient({
                         </div>
                       </div>
 
+                      {project.visualKind === "perpus3-web" && (
+                        <PerpusWebVisual />
+                      )}
+                      {project.visualKind === "phishing-ml" && (
+                        <PhishingMlVisual />
+                      )}
                       {project.visualKind === "kotlin-pipeline" && (
                         <KotlinPipelineVisual />
                       )}

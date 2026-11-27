@@ -108,32 +108,32 @@ export const profileData: ProfileData = {
     {
       id: "languages",
       label: "Languages",
-      items: ["Kotlin", "Python", "Java", "C#", "C", "TypeScript"],
-      note: "Applied across Android apps, OOP systems, React Native UI, and AI coursework."
+      items: ["Kotlin", "Python", "JavaScript", "TypeScript", "Java", "C#", "C"],
+      note: "Applied across Android apps, full-stack web APIs, ML security tools, and OOP systems."
     },
     {
       id: "mobile-backend",
-      label: "Mobile & Cloud",
+      label: "Web, Mobile & Cloud",
       items: [
-        "Jetpack Compose",
-        "Android MVVM",
-        "Supabase (Auth & PostgREST)",
+        "Jetpack Compose & MVVM",
+        "Node.js & Express",
+        "Supabase & Vercel",
         "React Native & Expo",
         "Git & GitHub"
       ],
-      note: "Multi-screen mobile apps, cloud user/order persistence, and state synchronization."
+      note: "Deployed live cloud web apps, Android Supabase integration, and REST endpoints."
     },
     {
       id: "data-ai",
       label: "Databases & AI",
       items: [
+        "MySQL & TiDB Cloud",
         "openGauss (HCIA V1.0)",
         "Huawei HCIA-AI V4.0",
-        "Relational SQL",
-        "Data Pipelines",
+        "Scikit-learn & Python API",
         "SOLID Design"
       ],
-      note: "Certified in Huawei openGauss database operations and AI V4.0 foundations."
+      note: "Relational schema design, ML URL feature extraction, and Huawei AI/database certifications."
     },
     {
       id: "communication",
