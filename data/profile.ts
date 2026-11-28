@@ -73,7 +73,7 @@ export const profileData: ProfileData = {
     "S1 Informatics, UMN (GPA 3.72) · 2nd Place CIMB Niaga SE Pitch 2025 · Huawei HCIA-AI & openGauss",
   aboutHeading: "Building reliable software across mobile, web, and data.",
   aboutSummary:
-    "I am a fifth-semester Informatics undergraduate at Universitas Multimedia Nusantara focused on software engineering, Android development, databases, and applied AI. Beyond writing code, I teach structured mathematics and logic at Miss Susan Learning Center and handle live broadcast and media operations at Al Bahjah Tangerang.",
+    "I am a fifth-semester Informatics undergraduate at Universitas Multimedia Nusantara focused on software engineering, Android development, relational databases, and applied AI. I build full-stack web apps with Node.js and MySQL/TiDB Cloud, cloud-backed Jetpack Compose apps with Supabase, and Python machine learning tools grounded in clean architecture.",
   education: {
     degree: "S1 Informatics (Computer Science)",
     institution: "Universitas Multimedia Nusantara",
