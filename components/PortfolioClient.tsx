@@ -1138,7 +1138,7 @@ export default function PortfolioClient({
               Open for Software Engineering, Mobile, Data, and IT internships.
             </h2>
             <p className="text-base sm:text-lg text-[#515154] max-w-[54ch] mx-auto leading-relaxed">
-              Based in {profile.location}. Reach out directly to discuss internship roles or request academic transcripts and Huawei certificates.
+              Based in {profile.location}. Feel free to reach out for internship opportunities or project collaboration.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
