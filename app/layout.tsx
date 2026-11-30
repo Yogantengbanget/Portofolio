@@ -23,9 +23,10 @@ export const metadata: Metadata = {
   keywords: [
     "Yoga Valentino Samputra",
     "Software Engineering Intern",
+    "Game Development Intern",
+    "Machine Learning Intern",
     "Mobile Developer Intern",
     "Informatics Intern",
-    "Data Intern",
     "Universitas Multimedia Nusantara",
     "Kotlin",
     "Jetpack Compose",
@@ -40,12 +41,21 @@ export const metadata: Metadata = {
     description: profileData.heroProofLine,
     type: "website",
     locale: "en_US",
-    siteName: `${profileData.name} Portfolio`
+    siteName: `${profileData.name} Portfolio`,
+    images: [
+      {
+        url: "/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: `${profileData.name} - ${profileData.tagline}`
+      }
+    ]
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${profileData.name} | ${profileData.tagline}`,
-    description: profileData.heroProofLine
+    description: profileData.heroProofLine,
+    images: ["/og-card.png"]
   },
   robots: {
     index: true,

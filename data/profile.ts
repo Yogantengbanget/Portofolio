@@ -10,6 +10,14 @@ export interface SkillGroup {
   note: string;
 }
 
+export interface CredentialDetail {
+  problem: string;
+  approach: string;
+  outcome: string;
+  pillars: { label: string; detail: string }[];
+  inquiryLabel: string;
+}
+
 export interface CredentialItem {
   id: string;
   year: string;
@@ -17,8 +25,15 @@ export interface CredentialItem {
   issuer: string;
   category: string;
   summary: string;
+  details?: CredentialDetail;
   // TODO: Isi URL sertifikat/verifikasi resmi jika sudah tersedia
   credentialUrl: string | null;
+}
+
+export interface ExperiencePhoto {
+  src: string;
+  alt: string;
+  objectPosition?: string;
 }
 
 export interface ExperienceItem {
@@ -29,6 +44,7 @@ export interface ExperienceItem {
   location: string;
   track: "Work" | "Leadership";
   summary: string;
+  photo?: ExperiencePhoto;
 }
 
 export interface ProfileData {
@@ -62,7 +78,8 @@ export const profileData: ProfileData = {
   name: "Yoga Valentino Samputra",
   shortName: "Yoga Valentino",
   tagline: "Software Engineering, Mobile Systems, and Data.",
-  roleLine: "Open for Software Engineering, Mobile, Data, and IT Internships",
+  roleLine:
+    "Open for Software Engineering, Game Development, and Applied ML internships",
   location: "Depok, Indonesia",
   email: "yogavalentinosamputras@gmail.com",
   githubUrl: "https://github.com/Yogantengbanget",
@@ -70,10 +87,10 @@ export const profileData: ProfileData = {
   // TODO: Isi path file CV PDF final di public/ (misal "/CV-Yoga-Valentino.pdf")
   resumeUrl: null,
   heroProofLine:
-    "S1 Informatics, UMN (GPA 3.72) · 2nd Place CIMB Niaga SE Pitch 2025 · Huawei HCIA-AI & openGauss",
+    "S1 Informatics, UMN (GPA 3.72) · 2nd Place CIMB Niaga 2025 · Huawei HCIA-AI & openGauss",
   aboutHeading: "Building reliable software across mobile, web, and data.",
   aboutSummary:
-    "I am a fifth-semester Informatics undergraduate at Universitas Multimedia Nusantara focused on software engineering, Android development, relational databases, and applied AI. I build full-stack web apps with Node.js and MySQL/TiDB Cloud, cloud-backed Jetpack Compose apps with Supabase, and Python machine learning tools grounded in clean architecture.",
+    "I am a fifth-semester Informatics undergraduate at Universitas Multimedia Nusantara focused on software engineering, Android development, relational databases, and applied AI. I build full-stack web apps with Node.js and MySQL, cloud-backed Jetpack Compose apps with Supabase, and Python machine learning tools grounded in clean architecture.",
   education: {
     degree: "S1 Informatics (Computer Science)",
     institution: "Universitas Multimedia Nusantara",
@@ -108,8 +125,8 @@ export const profileData: ProfileData = {
     {
       id: "languages",
       label: "Languages",
-      items: ["Kotlin", "Python", "JavaScript", "TypeScript", "Java", "C#", "C"],
-      note: "Applied across Android apps, full-stack web APIs, ML security tools, and OOP systems."
+      items: ["Kotlin", "Python", "C#"],
+      note: "Applied across Android apps, applied machine learning tools, and object-oriented systems."
     },
     {
       id: "mobile-backend",
@@ -118,7 +135,7 @@ export const profileData: ProfileData = {
         "Jetpack Compose & MVVM",
         "Node.js & Express",
         "Supabase & Vercel",
-        "React Native & Expo",
+        "React, React Native & Expo",
         "Git & GitHub"
       ],
       note: "Deployed live cloud web apps, Android Supabase integration, and REST endpoints."
@@ -127,7 +144,7 @@ export const profileData: ProfileData = {
       id: "data-ai",
       label: "Databases & AI",
       items: [
-        "MySQL & TiDB Cloud",
+        "MySQL",
         "openGauss (HCIA V1.0)",
         "Huawei HCIA-AI V4.0",
         "Scikit-learn & Python API",
@@ -152,12 +169,12 @@ export const profileData: ProfileData = {
     {
       id: "cimb-niaga-2025",
       year: "2025",
-      title: "2nd Place, Software Engineering Pitching Competition",
-      issuer: "CIMB Niaga",
-      category: "National Competition Award",
+      title: "2nd Place, Pitching Day: From Classroom to Boardroom",
+      issuer: "CIMB Niaga × UMN",
+      category: "Competition Award",
       summary:
-        "Developed and pitched a software engineering solution before a professional jury, evaluated on system architecture, technical feasibility, and real-world impact.",
-      credentialUrl: null
+        "Awarded 2nd Place ('Solving Real World Problems') with teammates Vanessa Valendhita Santoso, Nanda Valeri, and Lintang Balakosa Ardhana for our CIMB Niaga Digital Banking & AI e-KYC mobile app.",
+      credentialUrl: "/certificates/cimb-niaga-2nd-place-2025.pdf"
     },
     {
       id: "hcia-opengauss-v1",
@@ -209,7 +226,12 @@ export const profileData: ProfileData = {
       location: "UMN",
       track: "Leadership",
       summary:
-        "Mentored incoming Informatics freshmen, facilitated group communication, and guided students through orientation sessions."
+        "Mentored incoming Informatics freshmen, facilitated group communication, and guided students through orientation sessions.",
+      photo: {
+        src: "/experience/pic-informatika-2026.webp",
+        alt: "Perkenalan Prodi Informatika UMN PIC committee team photo inside lecture theatre",
+        objectPosition: "50% 66%"
+      }
     },
     {
       id: "umn-festival-2025",
@@ -219,7 +241,12 @@ export const profileData: ProfileData = {
       location: "UMN",
       track: "Leadership",
       summary:
-        "Managed event logistics, inventory readiness, and cross-division coordination for large-scale campus festival operations."
+        "Managed event logistics, inventory readiness, and cross-division coordination for large-scale campus festival operations.",
+      photo: {
+        src: "/experience/umn-festival-2025.webp",
+        alt: "UMN Festival 2025 Equipment and Logistics committee crew photo at outdoor festival grounds",
+        objectPosition: "50% 56%"
+      }
     },
     {
       id: "fikom-night-2025",
@@ -229,7 +256,12 @@ export const profileData: ProfileData = {
       location: "UMN",
       track: "Leadership",
       summary:
-        "Executed fundraising initiatives and contacted potential sponsors to finance faculty event operations."
+        "Executed fundraising initiatives and contacted potential sponsors to finance faculty event operations.",
+      photo: {
+        src: "/experience/fikom-night-2025.webp",
+        alt: "FIKOM NIGHT 2025 Fresh Money fundraising division team photo at UMN campus",
+        objectPosition: "50% 34%"
+      }
     }
   ]
 };

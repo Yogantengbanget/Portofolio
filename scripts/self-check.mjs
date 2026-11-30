@@ -66,7 +66,7 @@ for (const check of checks) {
   );
 }
 
-// 3. Verify all navigation target section IDs exist
+// 3. Verify all navigation target section IDs and accessibility/token invariants
 const clientCode = fs.readFileSync(
   path.join(rootDir, "components/PortfolioClient.tsx"),
   "utf8"
@@ -86,4 +86,44 @@ for (const sectionId of [
   );
 }
 
-console.log("PASS: Apple-style portfolio self-checks (em-dash, WCAG AA contrast, section anchors) succeeded.");
+assert.equal(
+  clientCode.includes("#66b8ff"),
+  false,
+  "Undocumented #66b8ff color found in PortfolioClient.tsx"
+);
+assert.equal(
+  clientCode.includes('role="dialog"') && clientCode.includes('aria-modal="true"'),
+  true,
+  "Mobile nav overlay must expose dialog semantics"
+);
+
+assert.equal(
+  clientCode.includes("<pre") || clientCode.includes("<code"),
+  false,
+  "Code snippet tags (<pre>/<code>) should not appear in PortfolioClient.tsx"
+);
+
+// 4. Verify required public media assets exist
+for (const assetPath of [
+  "public/projects/perpus-3.webp",
+  "public/projects/wonderful-indonesia.webp",
+  "public/projects/url-phishing.webp",
+  "public/projects/senorita-hero.webp",
+  "public/projects/senorita-screens.webp",
+  "public/projects/cimb-screens.webp",
+  "public/certificates/cimb-niaga-2nd-place-2025.pdf",
+  "public/experience/pic-informatika-2026.webp",
+  "public/experience/umn-festival-2025.webp",
+  "public/experience/fikom-night-2025.webp",
+  "public/og-card.png"
+]) {
+  assert.equal(
+    fs.existsSync(path.join(rootDir, assetPath)),
+    true,
+    `Missing required public asset: ${assetPath}`
+  );
+}
+
+console.log(
+  "PASS: Apple-style portfolio self-checks (em-dash, WCAG AA contrast, section anchors, dialog a11y, public assets) succeeded."
+);
