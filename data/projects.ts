@@ -1,8 +1,3 @@
-export interface ProjectEvidenceFile {
-  label: string;
-  path: string;
-}
-
 export interface ProjectCaseStudy {
   id: string;
   title: string;
@@ -19,7 +14,6 @@ export interface ProjectCaseStudy {
   approach: string;
   result: string;
   techStack: string[];
-  evidenceFiles?: ProjectEvidenceFile[];
   previewImage?: {
     src: string;
     alt: string;
@@ -55,32 +49,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "Supabase (Database & Auth)",
       "Material 3"
     ],
-    evidenceFiles: [
-      {
-        label: "SupabaseManager.kt",
-        path: "app/src/main/java/com/senorita/app/data/remote/SupabaseManager.kt"
-      },
-      {
-        label: "SenoritaRepository.kt",
-        path: "app/src/main/java/com/senorita/app/data/repository/SenoritaRepository.kt"
-      },
-      {
-        label: "AuthViewModel.kt",
-        path: "app/src/main/java/com/senorita/app/ui/viewmodel/AuthViewModel.kt"
-      },
-      {
-        label: "ProfileViewModel.kt",
-        path: "app/src/main/java/com/senorita/app/ui/viewmodel/ProfileViewModel.kt"
-      },
-      {
-        label: "NavGraph.kt",
-        path: "app/src/main/java/com/senorita/app/ui/navigation/NavGraph.kt"
-      },
-      {
-        label: "BottomBar.kt",
-        path: "app/src/main/java/com/senorita/app/ui/navigation/BottomBar.kt"
-      }
-    ],
     previewImage: {
       src: "/projects/senorita-screens.webp",
       alt: "SENORITA Android app screens showing Home menu, live order tracking, and Rewards loyalty catalog",
@@ -113,12 +81,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "HTML / CSS / JS",
       "Vercel Serverless"
     ],
-    evidenceFiles: [
-      { label: "perpustakaan_sekolah.sql", path: "perpustakaan_sekolah.sql" },
-      { label: "server.js", path: "server.js" },
-      { label: "api/index.js", path: "api/index.js" },
-      { label: "scripts/seed-tidb.js", path: "scripts/seed-tidb.js" }
-    ],
     previewImage: {
       src: "/projects/perpus-3.webp",
       alt: "Perpus-3 live web portal login screen deployed on Vercel"
@@ -148,11 +110,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "Pixel-Art Assets",
       "Vercel"
     ],
-    evidenceFiles: [
-      { label: "src/App.js", path: "src/App.js" },
-      { label: "Menu.js", path: "src/components/Menu/Menu.js" },
-      { label: "Game.js", path: "src/components/Game/Game.js" }
-    ],
     previewImage: {
       src: "/projects/wonderful-indonesia.webp",
       alt: "Wonderful Indonesia 2D pixel-art React adventure game live on Vercel"
@@ -180,11 +137,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "Machine Learning (Scikit-learn)",
       "Vercel Python API",
       "HTML / CSS / JS"
-    ],
-    evidenceFiles: [
-      { label: "api/predict.py", path: "api/predict.py" },
-      { label: "backend/app.py", path: "backend/app.py" },
-      { label: "frontend/js/script.js", path: "frontend/js/script.js" }
     ],
     previewImage: {
       src: "/projects/url-phishing.webp",
@@ -214,19 +166,6 @@ export const projectsData: ProjectCaseStudy[] = [
       "TypeScript",
       "NativeWind",
       "e-KYC & FraudScore UI"
-    ],
-    evidenceFiles: [
-      {
-        label: "SelfieVerification.tsx",
-        path: "app/screens/SelfieVerification.tsx"
-      },
-      {
-        label: "InterviewScreen.tsx",
-        path: "app/screens/InterviewScreen.tsx"
-      },
-      { label: "FraudScore.tsx", path: "app/screens/FraudScore.tsx" },
-      { label: "FaceTrustScore.tsx", path: "app/screens/FaceTrustScore.tsx" },
-      { label: "HomeScreen.tsx", path: "app/screens/HomeScreen.tsx" }
     ],
     previewImage: {
       src: "/projects/cimb-screens.webp",

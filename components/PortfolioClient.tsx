@@ -148,17 +148,7 @@ function MobileScreensShowcase({
   );
 }
 
-function SpotlightProjectCard({
-  project,
-  isOpen,
-  onToggle,
-  expandTransition
-}: {
-  project: ProjectCaseStudy;
-  isOpen: boolean;
-  onToggle: () => void;
-  expandTransition: { duration: number; ease?: readonly [number, number, number, number] };
-}) {
+function SpotlightProjectCard({ project }: { project: ProjectCaseStudy }) {
   return (
     <article className="rounded-3xl bg-[#161617] text-[#f5f5f7] p-6 sm:p-10 lg:p-12 space-y-7">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -235,62 +225,9 @@ function SpotlightProjectCard({
         </div>
       </div>
 
-      <div className="pt-5 border-t border-[#2c2c2e] flex flex-wrap items-center justify-between gap-4">
+      <div className="pt-5 border-t border-[#2c2c2e]">
         <p className="text-xs text-[#a1a1a6]">{project.techStack.join(" · ")}</p>
-
-        {project.evidenceFiles && (
-          <button
-            type="button"
-            aria-expanded={isOpen}
-            onClick={onToggle}
-            className="inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-medium text-[#2997ff] hover:underline active:scale-[0.98] transition-transform"
-          >
-            <span>
-              {isOpen
-                ? "Hide Source Files"
-                : `Inspect ${project.evidenceFiles.length} Source Modules`}
-            </span>
-            <ChevronIcon open={isOpen} />
-          </button>
-        )}
       </div>
-
-      <AnimatePresence initial={false}>
-        {isOpen && project.evidenceFiles && (
-          <motion.div
-            key={`${project.id}-sources`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={expandTransition}
-            className="overflow-hidden"
-          >
-            <ul className="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs font-mono">
-              {project.evidenceFiles.map((file) => (
-                <li key={file.path}>
-                  {project.repoUrl ? (
-                    <a
-                      href={`${project.repoUrl}/blob/main/${file.path}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 min-h-[36px] text-[#2997ff] hover:underline"
-                    >
-                      <span>{file.label}</span>
-                      <ExternalArrowIcon className="w-3 h-3" />
-                      <span className="sr-only">
-                        {" "}
-                        (opens source file on GitHub)
-                      </span>
-                    </a>
-                  ) : (
-                    <span className="text-[#a1a1a6]">{file.label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </article>
   );
 }
@@ -965,12 +902,7 @@ export default function PortfolioClient({
             <div className="space-y-4 sm:space-y-5">
               {/* Flagship Full-Width Dark Spotlight Card: SENORITA */}
               {featuredProject && (
-                <SpotlightProjectCard
-                  project={featuredProject}
-                  isOpen={Boolean(expandedProjects[featuredProject.id])}
-                  onToggle={() => toggleProject(featuredProject.id)}
-                  expandTransition={expandTransition}
-                />
+                <SpotlightProjectCard project={featuredProject} />
               )}
 
               {/* 2-Column Monumental Apple.com Product Showcase Tiles */}
@@ -1124,43 +1056,6 @@ export default function PortfolioClient({
                                 </strong>
                                 {project.result}
                               </p>
-
-                              {project.evidenceFiles && project.repoUrl && (
-                                <div className="pt-2">
-                                  <p
-                                    className={`text-xs font-semibold uppercase tracking-wide mb-1.5 ${
-                                      isDark
-                                        ? "text-[#a1a1a6]"
-                                        : "text-[#515154]"
-                                    }`}
-                                  >
-                                    Key Source Files
-                                  </p>
-                                  <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-mono">
-                                    {project.evidenceFiles.map((file) => (
-                                      <li key={file.path}>
-                                        <a
-                                          href={`${project.repoUrl}/blob/main/${file.path}`}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className={`inline-flex items-center gap-1 min-h-[32px] hover:underline ${
-                                            isDark
-                                              ? "text-[#2997ff]"
-                                              : "text-[#0066cc]"
-                                          }`}
-                                        >
-                                          <span>{file.label}</span>
-                                          <ExternalArrowIcon className="w-3 h-3" />
-                                          <span className="sr-only">
-                                            {" "}
-                                            (opens source file on GitHub)
-                                          </span>
-                                        </a>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              )}
                             </div>
                           </motion.div>
                         )}
@@ -1272,36 +1167,6 @@ export default function PortfolioClient({
                             <strong className="font-semibold">Outcome: </strong>
                             {editorialProject.result}
                           </p>
-
-                          {editorialProject.evidenceFiles &&
-                            editorialProject.repoUrl && (
-                              <div className="pt-2">
-                                <p className="text-xs font-semibold uppercase tracking-wide text-[#515154] mb-1.5">
-                                  Key Source Files
-                                </p>
-                                <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-mono">
-                                  {editorialProject.evidenceFiles.map(
-                                    (file) => (
-                                      <li key={file.path}>
-                                        <a
-                                          href={`${editorialProject.repoUrl}/blob/main/${file.path}`}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 min-h-[32px] text-[#0066cc] hover:underline"
-                                        >
-                                          <span>{file.label}</span>
-                                          <ExternalArrowIcon className="w-3 h-3" />
-                                          <span className="sr-only">
-                                            {" "}
-                                            (opens source file on GitHub)
-                                          </span>
-                                        </a>
-                                      </li>
-                                    )
-                                  )}
-                                </ul>
-                              </div>
-                            )}
                         </div>
                       </motion.div>
                     )}
@@ -1311,12 +1176,7 @@ export default function PortfolioClient({
 
               {/* Second Mobile App Spotlight: CIMB Niaga 2nd Place e-KYC App */}
               {secondarySpotlight && (
-                <SpotlightProjectCard
-                  project={secondarySpotlight}
-                  isOpen={Boolean(expandedProjects[secondarySpotlight.id])}
-                  onToggle={() => toggleProject(secondarySpotlight.id)}
-                  expandTransition={expandTransition}
-                />
+                <SpotlightProjectCard project={secondarySpotlight} />
               )}
             </div>
           </div>
