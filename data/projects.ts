@@ -7,8 +7,9 @@ export interface ProjectCaseStudy {
     | "senorita-android"
     | "perpus3-web"
     | "wonderful-game"
+    | "cimb-mobile"
     | "phishing-ml"
-    | "cimb-mobile";
+    | "stroke-ml";
   surface: "dark" | "light";
   problem: string;
   approach: string;
@@ -120,35 +121,6 @@ export const projectsData: ProjectCaseStudy[] = [
     actionLabel: "Source"
   },
   {
-    id: "url-phishing-detection",
-    title: "URL Phishing Detection System",
-    subtitle:
-      "Real-time web security scanner analyzing suspicious URLs with Python ML risk scoring.",
-    meta: "Python · Machine Learning · Computer Security · Live on Vercel",
-    visualKind: "phishing-ml",
-    surface: "light",
-    problem:
-      "Everyday internet users struggle to distinguish deceptive phishing links from legitimate sites before entering credentials.",
-    approach:
-      "Built a team cybersecurity web app with a Python serverless prediction endpoint (/api/predict) that extracts 8 structural URL features (url_length, path_length, num_dots, num_digits, num_hyphens, num_at, has_https, has_ip), checks suspicious keywords and TLDs, and returns real-time risk classification.",
-    result:
-      "Shipped a live hosted phishing scanner on Vercel backed by an accompanying Random Forest study achieving 88.09% accuracy (0.88 F1) across 65,040 balanced benign and phishing URLs.",
-    techStack: [
-      "Python",
-      "Machine Learning (Scikit-learn)",
-      "Vercel Python API",
-      "HTML / CSS / JS"
-    ],
-    previewImage: {
-      src: "/projects/url-phishing.webp",
-      alt: "PhishGuard URL Phishing Detection System live landing page on Vercel"
-    },
-    liveUrl: "https://computer-securty.vercel.app/index.html",
-    repoUrl: "https://github.com/CryGord00/Computer-Securty",
-    paperUrl: "/papers/url-phishing-detection-paper.pdf",
-    actionLabel: "Source"
-  },
-  {
     id: "cimb-niaga-ekyc-app",
     title: "CIMB Niaga: Digital Banking & AI e-KYC App",
     subtitle:
@@ -180,5 +152,64 @@ export const projectsData: ProjectCaseStudy[] = [
     certificateUrl: "/certificates/cimb-niaga-2nd-place-2025.pdf",
     certificateLabel: "2nd Place Certificate",
     actionLabel: "View Source on GitHub"
+  },
+  {
+    id: "url-phishing-detection",
+    title: "URL Phishing Detection System",
+    subtitle:
+      "Real-time web security scanner analyzing suspicious URLs with Python ML risk scoring.",
+    meta: "Python · Machine Learning · Computer Security · Live on Vercel",
+    visualKind: "phishing-ml",
+    surface: "light",
+    problem:
+      "Everyday internet users struggle to distinguish deceptive phishing links from legitimate sites before entering credentials.",
+    approach:
+      "Built a team cybersecurity web app with a Python serverless prediction endpoint (/api/predict) that extracts 8 structural URL features (url_length, path_length, num_dots, num_digits, num_hyphens, num_at, has_https, has_ip), checks suspicious keywords and TLDs, and returns real-time risk classification.",
+    result:
+      "Shipped a live hosted phishing scanner on Vercel backed by an accompanying Random Forest study achieving 88.09% accuracy (0.88 F1) across 65,040 balanced benign and phishing URLs.",
+    techStack: [
+      "Python",
+      "Machine Learning (Scikit-learn)",
+      "Vercel Python API",
+      "HTML / CSS / JS"
+    ],
+    previewImage: {
+      src: "/projects/url-phishing.webp",
+      alt: "PhishGuard URL Phishing Detection System live landing page on Vercel"
+    },
+    liveUrl: "https://computer-securty.vercel.app/index.html",
+    repoUrl: "https://github.com/CryGord00/Computer-Securty",
+    paperUrl: "/papers/url-phishing-detection-paper.pdf",
+    actionLabel: "Source"
+  },
+  {
+    id: "stroke-risk-prediction-ml",
+    title: "Stroke Risk Prediction (Clinical ML)",
+    subtitle:
+      "Comparative study of five ML algorithms predicting clinical stroke risk across 5,110 patient records.",
+    meta: "Python · XGBoost · SMOTE · Academic Research Paper (UMN)",
+    visualKind: "stroke-ml",
+    surface: "dark",
+    problem:
+      "Clinical stroke datasets are heavily imbalanced and contain missing BMI records, causing naive accuracy-driven classifiers to miss high-risk stroke patients.",
+    approach:
+      "Co-authored an IEEE-format Machine Learning study evaluating Logistic Regression, KNN, SVM, Random Forest, and XGBoost with median BMI imputation, one-hot encoding, train-only StandardScaler and SMOTE to prevent data leakage, plus engineered cardiovascular and metabolic risk indicators.",
+    result:
+      "XGBoost reached the highest overall accuracy (93.84%, 0.22 precision) with age as the top predictor, while Logistic Regression achieved 0.80 recall on minority stroke cases, highlighting the precision-recall trade-off on imbalanced clinical data.",
+    techStack: [
+      "Python",
+      "Scikit-learn & XGBoost",
+      "SMOTE & Feature Engineering",
+      "Jupyter Notebook"
+    ],
+    previewImage: {
+      src: "/projects/stroke-risk-ml.png",
+      alt: "Model performance comparison chart across Logistic Regression, KNN, SVM, Random Forest, and XGBoost for Stroke Risk Prediction"
+    },
+    liveUrl: null,
+    repoUrl:
+      "https://github.com/vanessavlnn/Comparative-Analysis-of-Machine-Learning-Algorithms-for-Stroke-Risk-Prediction-Using-Clinical-Data",
+    paperUrl: "/papers/stroke-risk-prediction-ml-paper.pdf",
+    actionLabel: "Source"
   }
 ];

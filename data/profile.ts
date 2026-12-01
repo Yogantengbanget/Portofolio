@@ -27,9 +27,6 @@ export interface CredentialItem {
   summary: string;
   details?: CredentialDetail;
   credentialUrl: string | null;
-  credentialLabel?: string;
-  secondaryUrl?: string | null;
-  secondaryLabel?: string;
 }
 
 export interface ExperiencePhoto {
@@ -197,21 +194,6 @@ export const profileData: ProfileData = {
       summary:
         "Completed the Huawei ICT Academy course and exam covering artificial intelligence fundamentals, machine learning algorithms, and neural network workflows. Certificate Code: ICT20251028003673.",
       credentialUrl: "/certificates/hcia-ai-v4-2025.jpg"
-    },
-    {
-      id: "stroke-risk-ml-paper-2026",
-      year: "2026",
-      title:
-        "Comparative Analysis of Machine Learning Algorithms for Stroke Risk Prediction Using Clinical Data",
-      issuer: "Universitas Multimedia Nusantara",
-      category: "Academic Research Paper",
-      summary:
-        "Co-authored a Machine Learning study comparing Logistic Regression, KNN, SVM, Random Forest, and XGBoost on 5,110 clinical records with median imputation, train-only StandardScaler and SMOTE, and engineered cardiovascular/metabolic risk features. XGBoost reached 93.84% accuracy (0.22 precision), while Logistic Regression achieved 0.80 recall on minority stroke cases.",
-      credentialUrl: "/papers/stroke-risk-prediction-ml-paper.pdf",
-      credentialLabel: "Read Paper (PDF)",
-      secondaryUrl:
-        "https://github.com/vanessavlnn/Comparative-Analysis-of-Machine-Learning-Algorithms-for-Stroke-Risk-Prediction-Using-Clinical-Data",
-      secondaryLabel: "Source Code (Notebook)"
     }
   ],
   experience: [

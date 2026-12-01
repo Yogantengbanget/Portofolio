@@ -108,6 +108,7 @@ for (const assetPath of [
   "public/projects/perpus-3.webp",
   "public/projects/wonderful-indonesia.webp",
   "public/projects/url-phishing.webp",
+  "public/projects/stroke-risk-ml.png",
   "public/projects/senorita-hero.webp",
   "public/projects/senorita-screens.webp",
   "public/projects/cimb-screens.webp",

@@ -520,9 +520,186 @@ export default function PortfolioClient({
   };
 
   const featuredProject = projects[0];
-  const gridProjects = projects.slice(1, 3);
-  const editorialProject = projects[3];
-  const secondarySpotlight = projects[4];
+  const webGridProjects = projects.slice(1, 3);
+  const secondarySpotlight = projects[3];
+  const mlGridProjects = projects.slice(4, 6);
+
+  const renderProjectGrid = (items: ProjectCaseStudy[]) => (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+      {items.map((project) => {
+        const isDark = project.surface === "dark";
+        const isOpen = Boolean(expandedProjects[project.id]);
+        const previewHref =
+          project.liveUrl ?? project.paperUrl ?? project.repoUrl;
+        const previewLabel = project.liveUrl
+          ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+          : (project.paperUrl?.split("/").pop() ?? "paper.pdf");
+        return (
+          <article
+            key={project.id}
+            className={`rounded-3xl p-6 sm:p-9 flex flex-col gap-6 transition-shadow duration-300 ${
+              isDark
+                ? "bg-[#000000] text-[#f5f5f7]"
+                : "bg-[#ffffff] text-[#1d1d1f]"
+            }`}
+          >
+            <div className="space-y-4">
+              <div className="space-y-2 text-center">
+                <p
+                  className={`text-xs font-medium ${
+                    isDark ? "text-[#a1a1a6]" : "text-[#515154]"
+                  }`}
+                >
+                  {project.meta}
+                </p>
+                <h3 className="apple-display-tile">{project.title}</h3>
+                <p
+                  className={`text-base max-w-md mx-auto ${
+                    isDark ? "text-[#a1a1a6]" : "text-[#515154]"
+                  }`}
+                >
+                  {project.subtitle}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 pt-1">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalArrowIcon />
+                    <span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                ) : project.paperUrl ? (
+                  <a
+                    href={project.paperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
+                  >
+                    <span>Read Paper (PDF)</span>
+                    <ExternalArrowIcon />
+                    <span className="sr-only">
+                      {" "}
+                      (opens research paper PDF in new tab)
+                    </span>
+                  </a>
+                ) : (
+                  project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
+                    >
+                      <span>{project.actionLabel}</span>
+                      <ExternalArrowIcon />
+                      <span className="sr-only"> (opens in new tab)</span>
+                    </a>
+                  )
+                )}
+
+                {(project.liveUrl || project.paperUrl) && project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 min-h-[44px] px-1.5 text-sm font-medium hover:underline ${
+                      isDark ? "text-[#2997ff]" : "text-[#0066cc]"
+                    }`}
+                  >
+                    <span>{project.actionLabel}</span>
+                    <ExternalArrowIcon />
+                    <span className="sr-only"> (opens in new tab)</span>
+                  </a>
+                )}
+
+                {project.liveUrl && project.paperUrl && (
+                  <a
+                    href={project.paperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 min-h-[44px] px-1.5 text-sm font-medium hover:underline ${
+                      isDark ? "text-[#2997ff]" : "text-[#0066cc]"
+                    }`}
+                  >
+                    <span>Paper</span>
+                    <ExternalArrowIcon />
+                    <span className="sr-only">
+                      {" "}
+                      (opens research paper PDF in new tab)
+                    </span>
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => toggleProject(project.id)}
+                  className={`inline-flex items-center gap-1 min-h-[44px] px-1.5 text-sm font-medium hover:underline active:scale-[0.98] transition-transform ${
+                    isDark ? "text-[#f5f5f7]" : "text-[#1d1d1f]"
+                  }`}
+                >
+                  <span>{isOpen ? "Hide Details" : "Read Details"}</span>
+                  <ChevronIcon open={isOpen} />
+                </button>
+              </div>
+            </div>
+
+            <div>
+              {project.previewImage && previewHref && (
+                <LiveAppScreenshotVisual
+                  src={project.previewImage.src}
+                  alt={project.previewImage.alt}
+                  urlLabel={previewLabel}
+                  href={previewHref}
+                  isDark={isDark}
+                />
+              )}
+            </div>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  key={`${project.id}-details`}
+                  initial={{ height: 0, opacity: 0, y: -6 }}
+                  animate={{ height: "auto", opacity: 1, y: 0 }}
+                  exit={{ height: 0, opacity: 0, y: -6 }}
+                  transition={expandTransition}
+                  className="overflow-hidden"
+                >
+                  <div
+                    className={`pt-5 border-t space-y-3 text-sm leading-relaxed max-w-[65ch] ${
+                      isDark
+                        ? "border-[#2c2c2e] text-[#f5f5f7]"
+                        : "border-[#d2d2d7] text-[#1d1d1f]"
+                    }`}
+                  >
+                    <p>
+                      <strong className="font-semibold">Problem: </strong>
+                      {project.problem}
+                    </p>
+                    <p>
+                      <strong className="font-semibold">Approach: </strong>
+                      {project.approach}
+                    </p>
+                    <p>
+                      <strong className="font-semibold">Outcome: </strong>
+                      {project.result}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </article>
+        );
+      })}
+    </div>
+  );
 
   const visibleExperience =
     experienceFilter === "All"
@@ -894,306 +1071,27 @@ export default function PortfolioClient({
                 Selected Work.
               </h2>
               <p className="text-base sm:text-lg text-[#515154]">
-                Three live deployed web apps and two mobile applications
-                (Android &amp; React Native).
+                Two mobile apps, three live web apps, and an applied machine
+                learning research study.
               </p>
             </div>
 
             <div className="space-y-4 sm:space-y-5">
-              {/* Flagship Full-Width Dark Spotlight Card: SENORITA */}
+              {/* Row 1: Flagship Full-Width Dark Spotlight Card: SENORITA */}
               {featuredProject && (
                 <SpotlightProjectCard project={featuredProject} />
               )}
 
-              {/* 2-Column Monumental Apple.com Product Showcase Tiles */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
-                {gridProjects.map((project) => {
-                  const isDark = project.surface === "dark";
-                  const isOpen = Boolean(expandedProjects[project.id]);
-                  return (
-                    <article
-                      key={project.id}
-                      className={`rounded-3xl p-6 sm:p-9 flex flex-col gap-6 transition-shadow duration-300 ${
-                        isDark
-                          ? "bg-[#000000] text-[#f5f5f7]"
-                          : "bg-[#ffffff] text-[#1d1d1f]"
-                      }`}
-                    >
-                      <div className="space-y-4">
-                        <div className="space-y-2 text-center">
-                          <p
-                            className={`text-xs font-medium ${
-                              isDark ? "text-[#a1a1a6]" : "text-[#515154]"
-                            }`}
-                          >
-                            {project.meta}
-                          </p>
-                          <h3 className="apple-display-tile">
-                            {project.title}
-                          </h3>
-                          <p
-                            className={`text-base max-w-md mx-auto ${
-                              isDark ? "text-[#a1a1a6]" : "text-[#515154]"
-                            }`}
-                          >
-                            {project.subtitle}
-                          </p>
-                        </div>
+              {/* Row 2: 2-Column Live Web Apps (Perpus-3 & Wonderful Indonesia) */}
+              {renderProjectGrid(webGridProjects)}
 
-                        <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
-                          {project.liveUrl ? (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
-                            >
-                              <span>Live Demo</span>
-                              <ExternalArrowIcon />
-                              <span className="sr-only">
-                                {" "}
-                                (opens in new tab)
-                              </span>
-                            </a>
-                          ) : (
-                            project.repoUrl && (
-                              <a
-                                href={project.repoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
-                              >
-                                <span>{project.actionLabel}</span>
-                                <ExternalArrowIcon />
-                                <span className="sr-only">
-                                  {" "}
-                                  (opens in new tab)
-                                </span>
-                              </a>
-                            )
-                          )}
-
-                          {project.liveUrl && project.repoUrl && (
-                            <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium hover:underline ${
-                                isDark ? "text-[#2997ff]" : "text-[#0066cc]"
-                              }`}
-                            >
-                              <span>{project.actionLabel}</span>
-                              <ExternalArrowIcon />
-                              <span className="sr-only">
-                                {" "}
-                                (opens in new tab)
-                              </span>
-                            </a>
-                          )}
-
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            onClick={() => toggleProject(project.id)}
-                            className={`inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium hover:underline active:scale-[0.98] transition-transform ${
-                              isDark ? "text-[#f5f5f7]" : "text-[#1d1d1f]"
-                            }`}
-                          >
-                            <span>
-                              {isOpen ? "Hide Details" : "Read Details"}
-                            </span>
-                            <ChevronIcon open={isOpen} />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div>
-                        {project.previewImage && project.liveUrl && (
-                          <LiveAppScreenshotVisual
-                            src={project.previewImage.src}
-                            alt={project.previewImage.alt}
-                            urlLabel={project.liveUrl
-                              .replace(/^https?:\/\//, "")
-                              .replace(/\/$/, "")}
-                            href={project.liveUrl}
-                            isDark={isDark}
-                          />
-                        )}
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            key={`${project.id}-details`}
-                            initial={{ height: 0, opacity: 0, y: -6 }}
-                            animate={{ height: "auto", opacity: 1, y: 0 }}
-                            exit={{ height: 0, opacity: 0, y: -6 }}
-                            transition={expandTransition}
-                            className="overflow-hidden"
-                          >
-                            <div
-                              className={`pt-5 border-t space-y-3 text-sm leading-relaxed max-w-[65ch] ${
-                                isDark
-                                  ? "border-[#2c2c2e] text-[#f5f5f7]"
-                                  : "border-[#d2d2d7] text-[#1d1d1f]"
-                              }`}
-                            >
-                              <p>
-                                <strong className="font-semibold">
-                                  Problem:{" "}
-                                </strong>
-                                {project.problem}
-                              </p>
-                              <p>
-                                <strong className="font-semibold">
-                                  Approach:{" "}
-                                </strong>
-                                {project.approach}
-                              </p>
-                              <p>
-                                <strong className="font-semibold">
-                                  Outcome:{" "}
-                                </strong>
-                                {project.result}
-                              </p>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </article>
-                  );
-                })}
-              </div>
-
-              {/* Apple Newsroom Full-Width Editorial Row: URL Phishing Detection */}
-              {editorialProject && (
-                <article className="rounded-3xl bg-[#ffffff] text-[#1d1d1f] p-6 sm:p-9 space-y-6">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-                    <div className="lg:col-span-5 space-y-2.5">
-                      <p className="text-xs font-medium text-[#515154]">
-                        {editorialProject.meta}
-                      </p>
-                      <h3 className="apple-display-tile text-[#1d1d1f]">
-                        {editorialProject.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#515154] leading-relaxed max-w-[48ch]">
-                        {editorialProject.subtitle}
-                      </p>
-                      <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                        {editorialProject.liveUrl && (
-                          <a
-                            href={editorialProject.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-[#0066cc] hover:bg-[#0055aa] text-[#ffffff] text-sm font-medium transition-colors"
-                          >
-                            <span>Live Demo</span>
-                            <ExternalArrowIcon />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                        )}
-
-                        {editorialProject.repoUrl && (
-                          <a
-                            href={editorialProject.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#0066cc] hover:underline"
-                          >
-                            <span>{editorialProject.actionLabel}</span>
-                            <ExternalArrowIcon />
-                            <span className="sr-only"> (opens in new tab)</span>
-                          </a>
-                        )}
-
-                        {editorialProject.paperUrl && (
-                          <a
-                            href={editorialProject.paperUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#0066cc] hover:underline"
-                          >
-                            <span>Paper (PDF)</span>
-                            <ExternalArrowIcon />
-                            <span className="sr-only">
-                              {" "}
-                              (opens research paper PDF in new tab)
-                            </span>
-                          </a>
-                        )}
-
-                        <button
-                          type="button"
-                          aria-expanded={Boolean(
-                            expandedProjects[editorialProject.id]
-                          )}
-                          onClick={() => toggleProject(editorialProject.id)}
-                          className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#1d1d1f] hover:underline active:scale-[0.98] transition-transform"
-                        >
-                          <span>
-                            {expandedProjects[editorialProject.id]
-                              ? "Hide Details"
-                              : "Read Details"}
-                          </span>
-                          <ChevronIcon
-                            open={Boolean(
-                              expandedProjects[editorialProject.id]
-                            )}
-                          />
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-7">
-                      {editorialProject.previewImage &&
-                        editorialProject.liveUrl && (
-                          <LiveAppScreenshotVisual
-                            src={editorialProject.previewImage.src}
-                            alt={editorialProject.previewImage.alt}
-                            urlLabel={editorialProject.liveUrl
-                              .replace(/^https?:\/\//, "")
-                              .replace(/\/$/, "")}
-                            href={editorialProject.liveUrl}
-                            isDark={false}
-                          />
-                        )}
-                    </div>
-                  </div>
-
-                  <AnimatePresence initial={false}>
-                    {expandedProjects[editorialProject.id] && (
-                      <motion.div
-                        key={`${editorialProject.id}-details`}
-                        initial={{ height: 0, opacity: 0, y: -6 }}
-                        animate={{ height: "auto", opacity: 1, y: 0 }}
-                        exit={{ height: 0, opacity: 0, y: -6 }}
-                        transition={expandTransition}
-                        className="overflow-hidden"
-                      >
-                        <div className="pt-5 border-t border-[#d2d2d7] space-y-3 text-sm leading-relaxed max-w-[65ch] text-[#1d1d1f]">
-                          <p>
-                            <strong className="font-semibold">Problem: </strong>
-                            {editorialProject.problem}
-                          </p>
-                          <p>
-                            <strong className="font-semibold">Approach: </strong>
-                            {editorialProject.approach}
-                          </p>
-                          <p>
-                            <strong className="font-semibold">Outcome: </strong>
-                            {editorialProject.result}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </article>
-              )}
-
-              {/* Second Mobile App Spotlight: CIMB Niaga 2nd Place e-KYC App */}
+              {/* Row 3: Second Mobile App Spotlight: CIMB Niaga 2nd Place e-KYC App */}
               {secondarySpotlight && (
                 <SpotlightProjectCard project={secondarySpotlight} />
               )}
+
+              {/* Row 4: 2-Column Applied ML & Research Projects */}
+              {renderProjectGrid(mlGridProjects)}
             </div>
           </div>
         </motion.section>
@@ -1210,8 +1108,8 @@ export default function PortfolioClient({
                 Credentials &amp; Recognition.
               </h2>
               <p className="text-base sm:text-lg text-[#a1a1a6]">
-                Competition honors, Huawei ICT Academy certificates, and applied
-                machine learning research.
+                National engineering competition honors and Huawei ICT Academy
+                certificates.
               </p>
             </div>
 
@@ -1318,10 +1216,9 @@ export default function PortfolioClient({
                                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#2997ff] hover:text-[#2997ff] text-sm font-medium transition-colors"
                               >
                                 <span>
-                                  {cred.credentialLabel ??
-                                    (cred.credentialUrl.endsWith(".pdf")
-                                      ? "View Certificate (PDF)"
-                                      : "Verify Credential")}
+                                  {cred.credentialUrl.endsWith(".pdf")
+                                    ? "View Certificate (PDF)"
+                                    : "Verify Credential"}
                                 </span>
                                 <ExternalArrowIcon />
                                 <span className="sr-only">
@@ -1330,22 +1227,6 @@ export default function PortfolioClient({
                                 </span>
                               </a>
                             ))}
-
-                          {cred.secondaryUrl && (
-                            <a
-                              href={cred.secondaryUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#2997ff] hover:underline"
-                            >
-                              <span>{cred.secondaryLabel ?? "View Source"}</span>
-                              <ExternalArrowIcon />
-                              <span className="sr-only">
-                                {" "}
-                                (opens in new tab)
-                              </span>
-                            </a>
-                          )}
                         </div>
                       )}
 
