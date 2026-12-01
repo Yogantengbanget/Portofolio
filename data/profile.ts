@@ -26,7 +26,6 @@ export interface CredentialItem {
   category: string;
   summary: string;
   details?: CredentialDetail;
-  // TODO: Isi URL sertifikat/verifikasi resmi jika sudah tersedia
   credentialUrl: string | null;
 }
 
@@ -150,7 +149,7 @@ export const profileData: ProfileData = {
         "Scikit-learn & Python API",
         "SOLID Design"
       ],
-      note: "Relational schema design, ML URL feature extraction, and Huawei AI/database certifications."
+      note: "Relational schema design, ML URL feature extraction, and Huawei ICT Academy certificates."
     },
     {
       id: "communication",
@@ -178,23 +177,23 @@ export const profileData: ProfileData = {
     },
     {
       id: "hcia-opengauss-v1",
-      year: "2025",
+      year: "Oct 2025",
       title: "HCIA-openGauss V1.0 (Database Architecture & Operations)",
       issuer: "Huawei ICT Academy",
-      category: "Industry Certification",
+      category: "Certificate of Completion",
       summary:
-        "Certified in relational database fundamentals, openGauss architecture, system deployment, SQL execution, and operational administration.",
-      credentialUrl: null
+        "Completed the Huawei ICT Academy course and exam covering relational database fundamentals, openGauss architecture, system deployment, SQL execution, and operational administration. Certificate Code: 20251029000171.",
+      credentialUrl: "/certificates/hcia-opengauss-v1-2025.jpg"
     },
     {
       id: "hcia-ai-v4",
-      year: "2025",
+      year: "Oct 2025",
       title: "HCIA-AI V4.0 (Artificial Intelligence)",
       issuer: "Huawei ICT Academy",
-      category: "Industry Certification",
+      category: "Certificate of Completion",
       summary:
-        "Completed certification covering artificial intelligence fundamentals, machine learning algorithms, and neural network workflows.",
-      credentialUrl: null
+        "Completed the Huawei ICT Academy course and exam covering artificial intelligence fundamentals, machine learning algorithms, and neural network workflows. Certificate Code: ICT20251028003673.",
+      credentialUrl: "/certificates/hcia-ai-v4-2025.jpg"
     }
   ],
   experience: [

@@ -1347,26 +1347,44 @@ export default function PortfolioClient({
               </h2>
               <p className="text-base sm:text-lg text-[#a1a1a6]">
                 National engineering competition honors and Huawei ICT Academy
-                certifications.
+                certificates.
               </p>
             </div>
 
             <ol className="divide-y divide-[#2c2c2e] border-t border-b border-[#2c2c2e]">
               {profile.credentials.map((cred) => {
                 const isDetailOpen = Boolean(expandedProjects[cred.id]);
+                const isImageCert = Boolean(
+                  cred.credentialUrl &&
+                    /\.(jpe?g|png|webp)$/i.test(cred.credentialUrl)
+                );
+                const openCertificatePreview = () => {
+                  if (!cred.credentialUrl) return;
+                  setActivePhoto({
+                    src: cred.credentialUrl,
+                    alt: `${cred.title} certificate issued by ${cred.issuer} (${cred.year})`,
+                    title: cred.title,
+                    subtitle: `${cred.issuer} · ${cred.year}`
+                  });
+                };
+
                 return (
                   <li
                     key={cred.id}
                     className="py-7 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
                   >
-                    <div className="md:col-span-4 space-y-1">
+                    <div className="md:col-span-3 space-y-1">
                       <p className="text-sm font-semibold text-[#f5f5f7] tabular-nums">
                         {cred.year} · {cred.issuer}
                       </p>
                       <p className="text-sm text-[#a1a1a6]">{cred.category}</p>
                     </div>
 
-                    <div className="md:col-span-8 space-y-3">
+                    <div
+                      className={`space-y-3 ${
+                        isImageCert ? "md:col-span-6" : "md:col-span-9"
+                      }`}
+                    >
                       <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#f5f5f7]">
                         {cred.title}
                       </h3>
@@ -1404,25 +1422,49 @@ export default function PortfolioClient({
                             </a>
                           )}
 
-                          {cred.credentialUrl && (
-                            <a
-                              href={cred.credentialUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#2997ff] hover:text-[#2997ff] text-sm font-medium transition-colors"
-                            >
-                              <span>
-                                {cred.credentialUrl.endsWith(".pdf")
-                                  ? "View Certificate (PDF)"
-                                  : "Verify Credential"}
-                              </span>
-                              <ExternalArrowIcon />
-                              <span className="sr-only">
-                                {" "}
-                                (opens in new tab)
-                              </span>
-                            </a>
-                          )}
+                          {cred.credentialUrl &&
+                            (isImageCert ? (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={openCertificatePreview}
+                                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#2997ff] hover:text-[#2997ff] text-sm font-medium transition-colors"
+                                >
+                                  <span>View Certificate</span>
+                                </button>
+                                <a
+                                  href={cred.credentialUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#2997ff] hover:underline"
+                                >
+                                  <span>Open Image</span>
+                                  <ExternalArrowIcon />
+                                  <span className="sr-only">
+                                    {" "}
+                                    (opens full certificate in new tab)
+                                  </span>
+                                </a>
+                              </>
+                            ) : (
+                              <a
+                                href={cred.credentialUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#2997ff] hover:text-[#2997ff] text-sm font-medium transition-colors"
+                              >
+                                <span>
+                                  {cred.credentialUrl.endsWith(".pdf")
+                                    ? "View Certificate (PDF)"
+                                    : "Verify Credential"}
+                                </span>
+                                <ExternalArrowIcon />
+                                <span className="sr-only">
+                                  {" "}
+                                  (opens in new tab)
+                                </span>
+                              </a>
+                            ))}
                         </div>
                       )}
 
@@ -1481,6 +1523,26 @@ export default function PortfolioClient({
                         )}
                       </AnimatePresence>
                     </div>
+
+                    {isImageCert && cred.credentialUrl && (
+                      <div className="md:col-span-3 md:justify-self-end">
+                        <button
+                          type="button"
+                          onClick={openCertificatePreview}
+                          aria-label={`View full certificate for ${cred.title}`}
+                          className="group block w-36 sm:w-40 rounded-xl overflow-hidden bg-[#ffffff] text-left focus-visible:outline-offset-2"
+                        >
+                          <img
+                            src={cred.credentialUrl}
+                            alt={`${cred.title} certificate issued by ${cred.issuer}`}
+                            width={724}
+                            height={1024}
+                            loading="lazy"
+                            className="w-full aspect-[724/1024] object-cover object-top block transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                        </button>
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -1796,13 +1858,13 @@ export default function PortfolioClient({
         </div>
       </footer>
 
-      {/* Experience Documentation Photo Lightbox */}
+      {/* Media Preview Lightbox (Certificates & Experience Photos) */}
       <AnimatePresence>
         {activePhoto && (
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo: ${activePhoto.title}`}
+            aria-label={`Preview: ${activePhoto.title}`}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
