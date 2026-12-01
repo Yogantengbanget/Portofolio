@@ -60,6 +60,46 @@ function MailIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   );
 }
 
+function DownloadIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M8 2.5V10.5" />
+      <path d="M4.75 7.5L8 10.75L11.25 7.5" />
+      <path d="M3 13H13" />
+    </svg>
+  );
+}
+
+function PhoneIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3.5 2.5H6L7.25 5.5L5.75 6.75C6.55 8.35 7.65 9.45 9.25 10.25L10.5 8.75L13.5 10V12.5C13.5 13.05 13.05 13.5 12.5 13.5C7.25 13.5 2.5 8.75 2.5 3.5C2.5 2.95 2.95 2.5 3.5 2.5Z" />
+    </svg>
+  );
+}
+
 function CheckIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
   return (
     <svg
@@ -950,13 +990,11 @@ export default function PortfolioClient({
               {profile.resumeUrl ? (
                 <a
                   href={profile.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download="CV-Yoga-Valentino-Samputra.pdf"
                   className="inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#f5f5f7] text-sm font-medium transition-colors"
                 >
+                  <DownloadIcon />
                   <span>Download CV</span>
-                  <ExternalArrowIcon />
-                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ) : (
                 profile.linkedinUrl && (
@@ -1504,6 +1542,17 @@ export default function PortfolioClient({
                 <span>{copiedEmail ? "Email Copied" : "Copy Email"}</span>
               </button>
 
+              {profile.resumeUrl && (
+                <a
+                  href={profile.resumeUrl}
+                  download="CV-Yoga-Valentino-Samputra.pdf"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-6 py-2.5 rounded-full border border-[#6e6e73] text-[#1d1d1f] hover:border-[#0066cc] hover:text-[#0066cc] text-sm font-medium transition-colors"
+                >
+                  <DownloadIcon />
+                  <span>Download CV</span>
+                </a>
+              )}
+
               <a
                 href={profile.githubUrl}
                 target="_blank"
@@ -1530,15 +1579,34 @@ export default function PortfolioClient({
             </div>
 
             <div className="space-y-1.5">
-              <p
-                className={`text-sm select-all ${
-                  copyFailed
-                    ? "font-semibold text-[#1d1d1f] underline underline-offset-4"
-                    : "text-[#515154]"
-                }`}
-              >
-                {profile.email}
-              </p>
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
+                <p
+                  className={`select-all ${
+                    copyFailed
+                      ? "font-semibold text-[#1d1d1f] underline underline-offset-4"
+                      : "text-[#515154]"
+                  }`}
+                >
+                  {profile.email}
+                </p>
+                {profile.phone && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="hidden sm:inline text-[#d2d2d7]"
+                    >
+                      ·
+                    </span>
+                    <a
+                      href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}
+                      className="inline-flex items-center gap-1.5 min-h-[44px] px-1 text-[#0066cc] hover:underline tabular-nums select-all"
+                    >
+                      <PhoneIcon />
+                      <span>{profile.phone}</span>
+                    </a>
+                  </>
+                )}
+              </div>
               {copyFailed && (
                 <p role="status" className="text-xs text-[#515154]">
                   Clipboard unavailable. Select and copy the address above.

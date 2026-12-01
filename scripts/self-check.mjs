@@ -117,6 +117,7 @@ for (const assetPath of [
   "public/certificates/hcia-ai-v4-2025.jpg",
   "public/papers/stroke-risk-prediction-ml-paper.pdf",
   "public/papers/url-phishing-detection-paper.pdf",
+  "public/CV-Yoga-Valentino-Samputra.pdf",
   "public/experience/pic-informatika-2026.webp",
   "public/experience/umn-festival-2025.webp",
   "public/experience/fikom-night-2025.webp",

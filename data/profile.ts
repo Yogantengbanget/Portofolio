@@ -53,9 +53,9 @@ export interface ProfileData {
   roleLine: string;
   location: string;
   email: string;
+  phone: string;
   githubUrl: string;
   linkedinUrl: string | null;
-  // TODO: Setelah CV PDF dibersihkan (hapus nomor HP publik & teks placeholder), simpan di public/ lalu isi path-nya di sini
   resumeUrl: string | null;
   heroProofLine: string;
   aboutHeading: string;
@@ -81,10 +81,10 @@ export const profileData: ProfileData = {
     "Open for Software Engineering, Game Development, and Applied ML internships",
   location: "Depok, Indonesia",
   email: "yogavalentinosamputras@gmail.com",
+  phone: "+62 852-8017-5423",
   githubUrl: "https://github.com/Yogantengbanget",
   linkedinUrl: "https://www.linkedin.com/in/yoga-valentino-samputra-08309630b/",
-  // TODO: Isi path file CV PDF final di public/ (misal "/CV-Yoga-Valentino.pdf")
-  resumeUrl: null,
+  resumeUrl: "/CV-Yoga-Valentino-Samputra.pdf",
   heroProofLine:
     "S1 Informatics, UMN (GPA 3.72) · 2nd Place CIMB Niaga 2025 · Huawei HCIA-AI & openGauss",
   aboutHeading: "Building reliable software across mobile, web, and data.",
