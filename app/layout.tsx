@@ -18,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://yoga-valentino.vercel.app"),
   title: `${profileData.name} | Software Engineering, Mobile & Data Portfolio`,
   description: `${profileData.heroProofLine}. ${profileData.aboutSummary}`,
   keywords: [
@@ -37,6 +38,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profileData.name, url: profileData.githubUrl }],
   openGraph: {
+    url: "https://yoga-valentino.vercel.app",
     title: `${profileData.name} | ${profileData.tagline}`,
     description: profileData.heroProofLine,
     type: "website",
