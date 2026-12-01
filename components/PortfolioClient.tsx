@@ -1106,6 +1106,22 @@ export default function PortfolioClient({
                           </a>
                         )}
 
+                        {editorialProject.paperUrl && (
+                          <a
+                            href={editorialProject.paperUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#0066cc] hover:underline"
+                          >
+                            <span>Paper (PDF)</span>
+                            <ExternalArrowIcon />
+                            <span className="sr-only">
+                              {" "}
+                              (opens research paper PDF in new tab)
+                            </span>
+                          </a>
+                        )}
+
                         <button
                           type="button"
                           aria-expanded={Boolean(
@@ -1194,8 +1210,8 @@ export default function PortfolioClient({
                 Credentials &amp; Recognition.
               </h2>
               <p className="text-base sm:text-lg text-[#a1a1a6]">
-                National engineering competition honors and Huawei ICT Academy
-                certificates.
+                Competition honors, Huawei ICT Academy certificates, and applied
+                machine learning research.
               </p>
             </div>
 
@@ -1302,9 +1318,10 @@ export default function PortfolioClient({
                                 className="inline-flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full border border-[#86868b] text-[#f5f5f7] hover:border-[#2997ff] hover:text-[#2997ff] text-sm font-medium transition-colors"
                               >
                                 <span>
-                                  {cred.credentialUrl.endsWith(".pdf")
-                                    ? "View Certificate (PDF)"
-                                    : "Verify Credential"}
+                                  {cred.credentialLabel ??
+                                    (cred.credentialUrl.endsWith(".pdf")
+                                      ? "View Certificate (PDF)"
+                                      : "Verify Credential")}
                                 </span>
                                 <ExternalArrowIcon />
                                 <span className="sr-only">
@@ -1313,6 +1330,22 @@ export default function PortfolioClient({
                                 </span>
                               </a>
                             ))}
+
+                          {cred.secondaryUrl && (
+                            <a
+                              href={cred.secondaryUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 min-h-[44px] px-2 text-sm font-medium text-[#2997ff] hover:underline"
+                            >
+                              <span>{cred.secondaryLabel ?? "View Source"}</span>
+                              <ExternalArrowIcon />
+                              <span className="sr-only">
+                                {" "}
+                                (opens in new tab)
+                              </span>
+                            </a>
+                          )}
                         </div>
                       )}
 

@@ -22,6 +22,7 @@ export interface ProjectCaseStudy {
   };
   liveUrl?: string | null;
   repoUrl: string | null;
+  paperUrl?: string | null;
   certificateUrl?: string | null;
   certificateLabel?: string;
   actionLabel: string;
@@ -131,7 +132,7 @@ export const projectsData: ProjectCaseStudy[] = [
     approach:
       "Built a team cybersecurity web app with a Python serverless prediction endpoint (/api/predict) that extracts 8 structural URL features (url_length, path_length, num_dots, num_digits, num_hyphens, num_at, has_https, has_ip), checks suspicious keywords and TLDs, and returns real-time risk classification.",
     result:
-      "Shipped a live hosted phishing scanner on Vercel pairing an interactive browser detection UI with a zero-friction Python JSON API.",
+      "Shipped a live hosted phishing scanner on Vercel backed by an accompanying Random Forest study achieving 88.09% accuracy (0.88 F1) across 65,040 balanced benign and phishing URLs.",
     techStack: [
       "Python",
       "Machine Learning (Scikit-learn)",
@@ -144,6 +145,7 @@ export const projectsData: ProjectCaseStudy[] = [
     },
     liveUrl: "https://computer-securty.vercel.app/index.html",
     repoUrl: "https://github.com/CryGord00/Computer-Securty",
+    paperUrl: "/papers/url-phishing-detection-paper.pdf",
     actionLabel: "Source"
   },
   {
