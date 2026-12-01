@@ -28,8 +28,6 @@ export interface ProjectCaseStudy {
   };
   liveUrl?: string | null;
   repoUrl: string | null;
-  commitsUrl?: string | null;
-  commitsLabel?: string;
   certificateUrl?: string | null;
   certificateLabel?: string;
   actionLabel: string;
@@ -92,9 +90,6 @@ export const projectsData: ProjectCaseStudy[] = [
     liveUrl: null,
     repoUrl:
       "https://github.com/CryGord00/UTS-UAS-MAP-Mobile-Application-Programming-",
-    commitsUrl:
-      "https://github.com/CryGord00/UTS-UAS-MAP-Mobile-Application-Programming-/commits/main?author=Yogantengbanget",
-    commitsLabel: "My 6 Commits",
     actionLabel: "View Source on GitHub"
   },
   {
